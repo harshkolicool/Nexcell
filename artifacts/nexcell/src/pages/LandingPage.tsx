@@ -9,9 +9,11 @@ const CYAN = "#06b6d4";
 const BG = "#08080f";
 
 /* ─── Variants ───────────────────────────────── */
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 const stagger = {
   hidden: {},
@@ -19,8 +21,8 @@ const stagger = {
 };
 const pageAnim = {
   initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.22, ease: "easeIn" } },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.38, ease: EASE } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.22, ease: "easeIn" as const } },
 };
 
 /* ─── Data ───────────────────────────────────── */
@@ -126,7 +128,7 @@ function FadeUp({ children, delay = 0, style }: { children: React.ReactNode; del
   const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
     <motion.div ref={ref} initial="hidden" animate={inView ? "visible" : "hidden"}
-      variants={{ hidden: { opacity: 0, y: 32 }, visible: { opacity: 1, y: 0, transition: { duration: 0.58, delay, ease: [0.22, 1, 0.36, 1] } } }}
+      variants={{ hidden: { opacity: 0, y: 32 }, visible: { opacity: 1, y: 0, transition: { duration: 0.58, delay, ease: EASE } } }}
       style={style}>
       {children}
     </motion.div>

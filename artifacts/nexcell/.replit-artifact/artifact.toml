@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/nexcell/"
+title = "Nexcell — Entrepreneurship Club"
+version = "1.0.0"
+id = "artifacts/nexcell"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/nexcell/" ]
+localPort = 20072
+
+[services.development]
+run = "pnpm --filter @workspace/nexcell run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nexcell", "run", "build" ]
+publicDir = "artifacts/nexcell/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20072"
+BASE_PATH = "/nexcell/"
